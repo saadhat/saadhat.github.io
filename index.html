@@ -532,7 +532,18 @@
     .about-section h2 { color:var(--cyan); font:700 15px Orbitron,monospace; margin-bottom:12px; }
     .about-section p { color:var(--txt2); font-size:15px; line-height:1.7; }
     .cv-download { border-color:var(--cyan-b); background:var(--cyan-d); }
-    .cv-download .cval { color:var(--cyan); }
+    .cv-content { min-width:0; flex:1; }
+    .cv-options { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .cv-option {
+      display:inline-flex; align-items:center; gap:7px; padding:7px 10px;
+      border:1px solid var(--cyan-b); border-radius:3px;
+      color:var(--cyan); background:rgba(0,212,255,.045);
+      font-family:'Share Tech Mono',monospace; font-size:10px;
+      letter-spacing:.6px; text-decoration:none; transition:all .2s;
+    }
+    .cv-option:hover { border-color:var(--cyan); background:rgba(0,212,255,.12); transform:translateY(-1px); }
+    .cv-option:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    .cv-option span { color:var(--txt3); font-size:9px; }
     @media(max-width:580px){
       .hero { padding-top:10px; }
       .hero-title { font-size:clamp(24px,7vw,33px); }
@@ -862,10 +873,16 @@
               <div class="cval cval-link">saadhat10@gmail.com</div>
             </div>
           </a>
-          <a href="assets/Saad_Taibi_CV.pdf" class="citem cv-download" download="Saad_Taibi_CV.pdf" aria-label="Download Saad Taibi CV as PDF">
+          <div class="citem cv-download">
             <div class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div>
-            <div><div class="clbl">CV / RESUME</div><div class="cval">Download CV (PDF)</div></div>
-          </a>
+            <div class="cv-content">
+              <div class="clbl">CV / RESUME</div>
+              <div class="cv-options" aria-label="Choose CV language">
+                <a class="cv-option" href="assets/Saad_Taibi_CV_EN.pdf" download="Saad_Taibi_CV_EN.pdf" aria-label="Download CV in English as PDF">English <span>PDF</span></a>
+                <a class="cv-option" href="assets/Saad_Taibi_CV_FR.pdf" download="Saad_Taibi_CV_FR.pdf" aria-label="Télécharger le CV en français au format PDF">Français <span>PDF</span></a>
+              </div>
+            </div>
+          </div>
           <a href="https://github.com/saadhat" target="_blank" rel="noopener noreferrer" class="citem">
             <div class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.6c0-1 .15-1.45-.5-2 3.3-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 19.5 5 5 5 0 0 0 19.4 2S17.8 2 15.5 3.8a13.2 13.2 0 0 0-7 0C6.2 2 4.6 2 4.6 2A5 5 0 0 0 4.5 5 5.4 5.4 0 0 0 3 8.4c0 5.4 3.2 6.6 6.5 7-.65.55-.5 1-.5 2V21"/><path d="M9 18.5a5 5 0 0 0 6 0"/></svg></div>
             <div>
