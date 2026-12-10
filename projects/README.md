@@ -6,6 +6,7 @@ Each project has its own media folder. Upload screenshots directly into the appr
 |---|---|
 | [Goalden Ball](goalden-ball/) | [assets/screenshots/](goalden-ball/assets/screenshots/) |
 | [Confirmal](confirmal/) | [assets/screenshots/](confirmal/assets/screenshots/) |
+| [Stackspire](stackspire/) | [assets/screenshots/](stackspire/assets/screenshots/) |
 | [Istighfar Counter](istighfar-counter/) | [assets/screenshots/](istighfar-counter/assets/screenshots/) |
 | [Muslim Quest OS](muslim-quest-os/) | [assets/screenshots/](muslim-quest-os/assets/screenshots/) |
 

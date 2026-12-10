@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saad Taibi — AI-Native Software Developer</title>
-  <meta name="description" content="Saad Taibi — AI-Native Software Developer in Tangier. I plan, build, test and ship complete apps using AI coding agents. Explore Goalden Ball, Confirmal, Istighfar Counter and Muslim Quest OS.">
+  <meta name="description" content="Saad Taibi — AI-Native Software Developer in Tangier. I plan, build, test and ship complete apps using AI coding agents. Explore Goalden Ball, Confirmal, Stackspire, Istighfar Counter and Muslim Quest OS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
@@ -497,6 +497,7 @@
     .quest-name { font:700 clamp(25px,4vw,36px)/1.3 Orbitron,monospace;letter-spacing:4px;text-align:center; }
     .quest-status { font:11px 'Share Tech Mono',monospace;letter-spacing:3px;color:var(--txt2); }
     .counter-preview { background:#f5f0df; }
+    .pthumb.stackspire-preview { background:#0d263b; }
     .counter-preview img { object-fit:contain;object-position:center 32%; }
     .counter-preview .pthumb-shade { display:none; }
     .modal-content { max-height:calc(100dvh - 80px);overflow-y:auto; }
@@ -739,7 +740,7 @@
 
       <div class="sec-header fi">
         <div class="sec-eyebrow">SELECTED WORK</div>
-        <div class="projects-heading"><h2 class="sec-title">PROJECTS</h2><span class="project-count">04 / PROJECTS</span></div>
+        <div class="projects-heading"><h2 class="sec-title">PROJECTS</h2><span class="project-count">05 / PROJECTS</span></div>
         <p class="sec-body">Web applications, Android tools and games — from social-commerce operations to focused daily practice and football trivia.</p>
       </div>
 
@@ -799,11 +800,29 @@
           </div>
         </div>
 
+        <!-- ── STACKSPIRE ── -->
+        <div class="pcard cyan fi" onclick="openGallery('stackspire',0)">
+          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
+          <div class="pcard-bar"><span class="pcat">MOBILE GAME</span><span class="pstatus">LIVE ON GOOGLE PLAY</span></div>
+          <div class="pthumb mqos-preview stackspire-preview">
+            <img src="projects/stackspire/assets/screenshots/play-store/02.webp" alt="Stackspire tower stacking gameplay" loading="lazy">
+            <img src="projects/stackspire/assets/screenshots/play-store/01.webp" alt="Stackspire original, glass, and stone building styles" loading="lazy">
+            <img src="projects/stackspire/assets/screenshots/play-store/04.webp" alt="Stackspire round tower" loading="lazy">
+          </div>
+          <div class="pbody"><div class="pname">STACKSPIRE: SKYSCRAPER STACK</div>
+            <p class="pdesc">A one-tap Android arcade game about timing each drop to build higher. Chase perfect streaks, try different building styles, and keep clean and assisted scores separate.</p>
+            <div class="pactions">
+              <button class="btn-primary" onclick="event.stopPropagation();openGallery('stackspire',0)">VIEW SCREENSHOTS</button>
+              <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.flipcircuit.game" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">PLAY STORE</a>
+            </div>
+          </div>
+        </div>
+
         <!-- ── ISTIGHFAR COUNTER ── -->
         <div class="pcard gold fi" onclick="openGallery('istighfar',0)">
           <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
           <div class="pcard-bar"><span class="pcat">ANDROID APP</span><span class="pstatus">LIVE ON GOOGLE PLAY</span></div>
-          <div class="pthumb counter-preview"><img src="projects/istighfar-counter/assets/preview.webp" alt="Istighfar Counter in the Ivory and Gold theme" loading="lazy"><div class="pthumb-shade"></div></div>
+          <div class="pthumb counter-preview"><img src="projects/istighfar-counter/assets/screenshots/play-store/01.webp" alt="Istighfar Counter main screen with the daily goal and Pocket Mode" loading="lazy"><div class="pthumb-shade"></div></div>
           <div class="pbody"><div class="pname">ISTIGHFAR COUNTER</div>
             <p class="pdesc">A calm, completely free and ad-free counter for daily istighfar. Count with taps or volume keys, use black-screen Pocket Mode, track your progress offline and export your own backup.</p>
             <div class="pmeta-label">Built with</div><div class="ptags"><span class="ptag">KOTLIN</span><span class="ptag">JETPACK COMPOSE</span><span class="ptag">SQLITE</span></div>
@@ -1019,7 +1038,20 @@ function initImages(){
     ],
     muslimquest:[{"src": "projects/muslim-quest-os/assets/screenshots/01-system-briefing.webp", "title": "System briefing", "description": "Current prayer window, daily quests and Quran continuation — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/02-module-launcher.webp", "title": "Module launcher", "description": "The current Muslim Quest OS module launcher — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/03-prayer.webp", "title": "Prayer", "description": "Prayer module in its clean default state — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/04-quran-library.webp", "title": "Quran library", "description": "Quran library and reading progress — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/05-dhikr.webp", "title": "Dhikr", "description": "Contextual dhikr dashboard — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/06-dua-library.webp", "title": "Dua library", "description": "Dua library in its clean default state — in development"}],
     confirmal:[{src:'projects/confirmal/assets/preview.webp',title:'Confirmal',description:'Public demo of the order-to-settlement workflow'}],
+    stackspire:[
+      {"src": "projects/stackspire/assets/screenshots/play-store/02.webp", "title": "Stack to the Sky", "description": "Tap to time each drop and build a taller tower."},
+      {"src": "projects/stackspire/assets/screenshots/play-store/01.webp", "title": "Building Styles", "description": "Choose from Original, Glass, and Stone styles."},
+      {"src": "projects/stackspire/assets/screenshots/play-store/03.webp", "title": "Perfect Streaks", "description": "Line up your drops to build a perfect streak."},
+      {"src": "projects/stackspire/assets/screenshots/play-store/04.webp", "title": "Round Towers", "description": "A different tower shape to stack."},
+    ],
     istighfar:[
+      {"src": "projects/istighfar-counter/assets/screenshots/play-store/01.webp", "title": "Counter and Pocket Mode", "description": "Count at your pace and use Pocket Mode when you need it."},
+      {"src": "projects/istighfar-counter/assets/screenshots/play-store/02.webp", "title": "Phrase Picker", "description": "Switch between short, medium, and long phrases."},
+      {"src": "projects/istighfar-counter/assets/screenshots/play-store/03.webp", "title": "Today", "description": "See your current count and daily progress."},
+      {"src": "projects/istighfar-counter/assets/screenshots/play-store/04.webp", "title": "History and Trends", "description": "Review weekly or monthly activity."},
+      {"src": "projects/istighfar-counter/assets/screenshots/play-store/05.webp", "title": "History Calendar", "description": "Browse daily counts by date."},
+      {"src": "projects/istighfar-counter/assets/screenshots/play-store/06.webp", "title": "Backup and Restore", "description": "Export or restore a local backup."},
+      {"src": "projects/istighfar-counter/assets/screenshots/play-store/07.webp", "title": "Settings", "description": "Adjust goals, appearance, and volume buttons."},
       {src:'projects/istighfar-counter/assets/screenshots/themes/Emerald.jpg',title:'Emerald Theme',description:'Appearance theme 1 of 5',group:'Themes'},
       {src:'projects/istighfar-counter/assets/screenshots/themes/SandStone.jpg',title:'Sandstone Theme',description:'Appearance theme 2 of 5',group:'Themes'},
       {src:'projects/istighfar-counter/assets/screenshots/themes/Rosewood.jpg',title:'Rosewood Theme',description:'Appearance theme 3 of 5',group:'Themes'},
@@ -1149,6 +1181,13 @@ function openModal(pid){
       desc:'An operations workspace for social-commerce sellers, from the first customer message to delivery and cash settlement.',
       features:['Order capture and confirmation','Delivery coordination','Cash-on-delivery collection and settlement tracking','Live website: confirmal.com'],
       tech:['Web application']
+    },
+    stackspire:{
+      title:'STACKSPIRE: SKYSCRAPER STACK',
+      desc:'An independently published Android arcade game centered on timing, high scores, and perfect streaks.',
+      features:['One-tap block placement','Several tower styles and shapes','Separate clean and assisted results'],
+      tech:[],
+      storeLink:'https://play.google.com/store/apps/details?id=com.flipcircuit.game'
     },
     istighfar:{
       title:'ISTIGHFAR COUNTER',
