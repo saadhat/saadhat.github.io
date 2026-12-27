@@ -291,6 +291,25 @@
     .btn-secondary svg { width: 14px; height: 14px; flex-shrink: 0; }
     .btn-secondary:hover { border-color:var(--gold-b); color:var(--gold); }
 
+
+    /* ── IN-PROGRESS TEXT CARDS (no screenshots yet) ── */
+    .inprogress-heading { margin: 54px 0 22px; }
+    .inprogress-heading .sec-eyebrow { margin-bottom: 8px; }
+    .pthumb-text {
+      display: flex; flex-direction: column; justify-content: center; gap: 10px;
+      padding: 26px 28px; box-sizing: border-box;
+      background: linear-gradient(135deg, rgba(0,212,255,.07), rgba(255,255,255,.015) 55%, rgba(0,0,0,.25));
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .pcard.gold .pthumb-text { background: linear-gradient(135deg, rgba(255,215,0,.07), rgba(255,255,255,.015) 55%, rgba(0,0,0,.25)); }
+    .pthumb-text .tline {
+      font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px;
+      color: var(--txt2); display: flex; align-items: center; gap: 10px;
+    }
+    .pthumb-text .tline::before { content: ''; width: 22px; height: 1px; background: var(--ac, var(--cyan)); opacity: .7; }
+    .pcard.gold .pthumb-text .tline::before { background: var(--gold); }
+    .pthumb-text .tnote { font-size: 12px; color: var(--txt2); opacity: .75; letter-spacing: .4px; margin-top: 4px; }
+
     /* ── CONTACT ── */
     .profile-panel {
       position: relative; background: var(--panel);
@@ -776,8 +795,8 @@
 
       <div class="sec-header fi">
         <div class="sec-eyebrow">SELECTED WORK</div>
-        <div class="projects-heading"><h2 class="sec-title">PROJECTS</h2><span class="project-count">05 / PROJECTS</span></div>
-        <p class="sec-body">Web applications, Android tools and games — from social-commerce operations to focused daily practice and football trivia.</p>
+        <div class="projects-heading"><h2 class="sec-title">PROJECTS</h2><span class="project-count">05 SHIPPED + 02 IN PROGRESS</span></div>
+        <p class="sec-body">Shipped first: web applications, Android tools and games — from social-commerce operations to focused daily practice and football trivia. Two more builds in progress below.</p>
       </div>
 
       <div class="project-grid">
@@ -893,6 +912,54 @@
             <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags"><span class="ptag">REACT</span><span class="ptag">TYPESCRIPT</span><span class="ptag">TANSTACK START</span><span class="ptag">CAPACITOR</span></div>
             <p class="ai-tools"><span>AI tools:</span>  Codex</p>
             <div class="pactions"><button class="btn-primary" onclick="event.stopPropagation();openGallery('muslimquest',0)">VIEW SCREENSHOTS</button><button class="btn-secondary" onclick="event.stopPropagation();openModal('muslimquest')">PROJECT DETAILS</button></div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="inprogress-heading fi">
+        <div class="sec-eyebrow">ALSO BUILDING</div>
+        <h2 class="sec-title">IN PROGRESS</h2>
+        <p class="sec-body">Not launched yet — shown for what they are. Screenshots to follow.</p>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- ── TURNBEACON ── -->
+        <div class="pcard cyan fi" onclick="openModal('turnbeacon')">
+          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
+          <div class="pcard-bar"><span class="pcat">B2B SAAS</span><span class="pstatus">EARLY-ACCESS MVP · NOT YET LAUNCHED</span></div>
+          <div class="pthumb pthumb-text" aria-hidden="true">
+            <span class="tline">HOST TURNOVER BOARD</span>
+            <span class="tline">CLEANER SECURE-LINK CHECKLISTS</span>
+            <span class="tline">PHOTO &amp; ISSUE EVIDENCE</span>
+            <span class="tnote">Screenshots coming soon</span>
+          </div>
+          <div class="pbody"><div class="pname">TURNBEACON</div>
+            <p class="pdesc">A B2B SaaS MVP coordinating short-term-rental turnovers for hosts and cleaners. Hosts see which turnovers need attention; cleaners work from a lightweight secure link, with checklists, photos and issue reports kept attached to each job.</p>
+            <p class="pproof">Early-access MVP built · not yet launched · no customers claimed</p>
+            <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags"><span class="ptag">REACT</span><span class="ptag">TYPESCRIPT</span><span class="ptag">SUPABASE</span></div>
+            <p class="ai-tools"><span>AI tools:</span> AI coding agents under my direction</p>
+            <div class="pactions"><button class="btn-primary" onclick="event.stopPropagation();openModal('turnbeacon')">PROJECT DETAILS</button><a class="btn-secondary" href="mailto:saadhat10@gmail.com?subject=Code%20access%20request%20%E2%80%94%20TurnBeacon" onclick="event.stopPropagation()">REQUEST CODE ACCESS</a></div>
+          </div>
+        </div>
+
+        <!-- ── INSIDE EVERYTHING ── -->
+        <div class="pcard gold fi" onclick="openModal('insideeverything')">
+          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
+          <div class="pcard-bar"><span class="pcat">PUZZLE GAME</span><span class="pstatus">IN DEVELOPMENT · WORKING TITLE</span></div>
+          <div class="pthumb pthumb-text" aria-hidden="true">
+            <span class="tline">FLASHLIGHT · RADIO · ALARM CLOCK</span>
+            <span class="tline">CAMERA · DESK FAN · CASSETTE PLAYER</span>
+            <span class="tline">ASSEMBLE · PATCH · SWITCH IT ON</span>
+            <span class="tnote">Screenshots coming soon</span>
+          </div>
+          <div class="pbody"><div class="pname">INSIDE EVERYTHING <span style="font-size:11px;letter-spacing:1px">(WORKING TITLE)</span></div>
+            <p class="pdesc">A portrait puzzle game about assembling everyday devices from the inside out. Drag parts from the tray, match gears and optics, patch the circuits with jumper wires — then switch the device on and see if it works.</p>
+            <p class="pproof">Six devices in the current build · name still to be decided · not released</p>
+            <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags"><span class="ptag">GODOT 4</span><span class="ptag">GDSCRIPT</span><span class="ptag">ANDROID</span></div>
+            <p class="ai-tools"><span>AI tools:</span> AI coding agents under my direction</p>
+            <div class="pactions"><button class="btn-primary" onclick="event.stopPropagation();openModal('insideeverything')">PROJECT DETAILS</button><a class="btn-secondary" href="mailto:saadhat10@gmail.com?subject=Code%20access%20request%20%E2%80%94%20Inside%20Everything" onclick="event.stopPropagation()">REQUEST CODE ACCESS</a></div>
           </div>
         </div>
       </div>
@@ -1235,6 +1302,18 @@ function openModal(pid){
       desc:'A local-first Muslim practice companion. The browser/PWA is the primary product target. An Android shell exists, but native Android work is deferred. The project is unfinished and is not presented as a released product.',
       features:['Prayer windows and daily quests','Quran progress, dhikr and personal worship records','Local state and save-file backup','Browser-first PWA; native Android work deferred','Still in development — no public download linked'],
       tech:['React','TypeScript','TanStack Start','Capacitor']
+    },
+    turnbeacon:{
+      title:'TURNBEACON — EARLY-ACCESS MVP',
+      desc:'A B2B SaaS MVP for short-term-rental turnover operations, built by directing AI coding agents. It is intentionally focused on turnovers, not general property management. Not yet launched — no customers or revenue are claimed.',
+      features:['Host view of turnovers that need attention','Cleaner workflow through a lightweight secure link — no app install','Checklists with photo and issue evidence attached to each turnover','Properties, cleaners, calendar and history in one workspace'],
+      tech:['React','TypeScript','Supabase']
+    },
+    insideeverything:{
+      title:'INSIDE EVERYTHING — IN DEVELOPMENT (WORKING TITLE)',
+      desc:'A portrait puzzle game built in Godot, directed with AI coding agents. Each device starts empty: assemble the parts, patch the circuit, close the casing and test it. The name is a working title and the game is not released yet.',
+      features:['Six devices: flashlight, portable radio, alarm clock, film camera, desk fan, cassette player','Drag-and-drop assembly with illustrated reference cards','Circuit patching with jumper wires between terminals','Blueprint view for assembly and circuit details'],
+      tech:['Godot 4','GDScript','Android']
     }
   };
   const p=data[pid];
