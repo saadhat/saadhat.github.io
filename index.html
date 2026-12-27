@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saad Taibi — AI-Native Software Developer</title>
-  <meta name="description" content="Saad Taibi — AI-Native Software Developer in Tangier. I plan, build, test and ship complete apps using AI coding agents. Explore Goalden Ball, Confirmal, Stackspire, Istighfar Counter and Muslim Quest OS.">
+  <title>Saad Taibi — AI-Assisted Product Builder</title>
+  <meta name="description" content="Saad Taibi — AI-Assisted Product Builder in Tangier, Morocco. Native Arabic (MSA + Darija), English C1. I plan, build, test and ship complete products by directing AI coding agents: Confirmal SaaS, Istighfar Counter (1K+ downloads), Stackspire, Goalden Ball and Muslim Quest OS. Open to remote roles.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
@@ -23,7 +23,7 @@
       --green-b:  rgba(0,232,122,0.30);
       --txt:      #d8eeff;
       --txt2:     #8ca8c0;
-      --txt3:     #7894ae;
+      --txt3:     #9db8cc;
       --red:      #ff4444;
     }
 
@@ -687,6 +687,31 @@
       .image-gallery.themes-active .gallery-image {max-height:calc(100dvh - 250px);transform:translateY(-38px);}
       .image-gallery.themes-active .gallery-image.zoomed {transform:translateY(-38px) scale(1.55);}
     }
+
+    /* Recruiter-clarity additions */
+    .hero-meta { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:22px; color:#c7dcee; font-size:15px; font-weight:600; letter-spacing:.3px; }
+    .hero-meta span::before { content:'▸ '; color:var(--cyan); }
+    .hero-ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+    .cta { display:inline-flex; align-items:center; min-height:44px; padding:12px 18px; border-radius:3px; text-decoration:none;
+      font-family:'Orbitron',monospace; font-size:10px; font-weight:700; letter-spacing:2px;
+      color:var(--cyan); border:1px solid var(--cyan-b); background:var(--cyan-d); transition:all .3s; }
+    .cta:hover { box-shadow:0 0 22px rgba(0,212,255,.2); }
+    .cta.alt { color:var(--txt2); border-color:rgba(255,255,255,.14); background:rgba(255,255,255,.03); }
+    .cta.alt:hover { color:var(--gold); border-color:var(--gold-b); }
+    .pproof { color:#c7dcee; font-size:13px; font-weight:600; letter-spacing:.4px; margin:-6px 0 16px; }
+    .pproof::before { content:'▸ '; color:var(--green); }
+    .skills-section { background:var(--panel); border:1px solid rgba(0,212,255,.20); border-radius:10px; padding:32px 38px; margin:66px 0 10px; }
+    .skills-section h2 { font:700 21px Orbitron,monospace; letter-spacing:1px; color:var(--cyan); margin-bottom:18px; }
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; }
+    .skills-grid h3 { font:11px 'Share Tech Mono',monospace; letter-spacing:2px; color:var(--txt3); margin-bottom:9px; }
+    .skills-grid p { color:var(--txt2); font-size:15px; line-height:1.7; }
+    .code-access { margin-top:26px; padding:20px 22px; border:1px solid var(--cyan-b); border-radius:5px; background:var(--cyan-d); }
+    .code-access p { color:var(--txt2); font-size:15px; line-height:1.7; margin-bottom:14px; }
+    footer.site-footer { position:relative; z-index:1; border-top:1px solid rgba(0,212,255,.15); margin-top:70px; padding:28px 52px 36px;
+      display:flex; flex-wrap:wrap; gap:12px 30px; align-items:center; color:var(--txt3); font-size:14px; }
+    footer.site-footer a { color:var(--txt2); text-decoration:none; }
+    footer.site-footer a:hover { color:var(--cyan); }
+    @media(max-width:580px){ .skills-section{padding:22px 20px;} footer.site-footer{padding:24px 20px 32px;} }
   </style>
 </head>
 <body>
@@ -701,12 +726,12 @@
     <div class="logo-mark">ST</div>
     <div>
       <div class="logo-text">SAAD TAIBI</div>
-      <div class="logo-sub">AI-NATIVE SOFTWARE DEVELOPER</div>
+      <div class="logo-sub">AI-ASSISTED PRODUCT BUILDER</div>
     </div>
   </div>
   <div class="nav-links">
-    <a href="#" onclick="showPage('work');return false;" id="work-link" class="active">WORK</a>
-    <a href="#" onclick="showPage('contact');return false;" id="contact-link">CONTACT</a>
+    <a href="#work" onclick="showPage('work')" id="work-link" class="active">WORK</a>
+    <a href="#contact" onclick="showPage('contact')" id="contact-link">CONTACT</a>
   </div>
 </nav>
 
@@ -718,22 +743,33 @@
 
       <header class="hero fi">
         <div class="sec-eyebrow">PORTFOLIO</div>
-        <h1 class="hero-title">Saad Taibi — <span>AI-Native Software Developer</span></h1>
-        <p class="hero-copy">I plan, build, and ship complete apps by directing AI coding agents (Claude Code, Codex, Cursor, Windsurf), then reviewing, testing, and releasing the result myself.</p>
+        <h1 class="hero-title">Saad Taibi — <span>AI-Assisted Product Builder</span></h1>
+        <p class="hero-copy">I plan, build, and ship complete apps by directing AI coding agents (Claude Code, Codex, Cursor, Windsurf), then reviewing, testing, directing fixes, and releasing the result myself.</p>
         <div class="hero-rail" aria-label="Focus areas"><span>PRODUCT DIRECTION</span><span>AI-ASSISTED DEVELOPMENT</span><span>QA &amp; RELEASE</span></div>
+        <div class="hero-meta" aria-label="Location, availability and languages">
+          <span>Tangier, Morocco (UTC+0)</span>
+          <span>Open to remote roles — available immediately, up to 40h/week</span>
+          <span>Arabic native (MSA + Darija) · English C1 · French A2–B1</span>
+        </div>
+        <div class="hero-ctas">
+          <a class="cta" href="assets/Saad_Taibi_CV_EN.pdf" download="Saad_Taibi_CV_EN.pdf">DOWNLOAD CV (EN)</a>
+          <a class="cta alt" href="mailto:saadhat10@gmail.com">EMAIL ME</a>
+          <a class="cta alt" href="https://www.linkedin.com/in/saad-taibi-3a2b87343" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a class="cta alt" href="https://github.com/saadhat" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        </div>
       </header>
 
       <section class="build-section fi" aria-labelledby="build-title">
         <div class="build-copy">
           <div class="process-eyebrow">WORKFLOW / 01—04</div>
           <h2 id="build-title">How I build</h2>
-          <p>Every project here was built with AI coding agents. I own the product decisions: what to build, how the data and features are structured, and what ships. The agents write most of the code. I review it, test it, debug it, and handle releases.</p>
+          <p>Every project here was built with AI coding agents. I own the product decisions: what to build, how the data and features are structured, and what ships. The agents write most of the code. I review the result, test it, direct the fixes, and handle releases — I do not claim hand-coding expertise.</p>
           <p>The technologies listed on each project describe what it was built with, not a claim of hand-coding expertise.</p>
         </div>
         <ol class="build-steps" aria-label="Development process">
           <li><span>01</span> Define the product</li>
           <li><span>02</span> Direct AI coding agents</li>
-          <li><span>03</span> Review, debug and test</li>
+          <li><span>03</span> Review, test and direct fixes</li>
           <li><span>04</span> Ship and maintain</li>
         </ol>
       </section>
@@ -745,6 +781,65 @@
       </div>
 
       <div class="project-grid">
+
+        <!-- ── CONFIRMAL ── -->
+        <div class="pcard cyan fi" onclick="openGallery('confirmal',0)">
+          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
+          <div class="pcard-bar"><span class="pcat">WEB APPLICATION</span><span class="pstatus">LIVE WEBSITE</span></div>
+          <div class="pthumb"><img src="projects/confirmal/assets/preview.webp" alt="Confirmal public demo: capture, confirm, deliver and settle social-commerce orders" loading="lazy"><div class="pthumb-shade"></div></div>
+          <div class="pbody"><div class="pname">CONFIRMAL</div>
+            <p class="pdesc">A live SaaS for social-commerce / cash-on-delivery sellers, built in 2–3 months. Capture orders from customer conversations, send buyer confirmation links, coordinate delivery and track COD from collection through settlement.</p>
+            <p class="pproof">Live product at confirmal.com · solo product build · no traction claimed yet</p>
+            <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags"><span class="ptag">REACT</span><span class="ptag">TYPESCRIPT</span><span class="ptag">SUPABASE</span><span class="ptag">CLOUDFLARE</span><span class="ptag">VITE</span></div>
+            <p class="ai-tools"><span>AI tools:</span>  Codex</p>
+            <div class="pactions"><button class="btn-primary" onclick="event.stopPropagation();openGallery('confirmal',0)">VIEW PREVIEW</button><a class="btn-secondary" href="https://confirmal.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">VISIT WEBSITE</a></div>
+          </div>
+        </div>
+
+        <!-- ── ISTIGHFAR COUNTER ── -->
+        <div class="pcard gold fi" onclick="openGallery('istighfar',0)">
+          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
+          <div class="pcard-bar"><span class="pcat">ANDROID APP</span><span class="pstatus">LIVE ON GOOGLE PLAY</span></div>
+          <div class="pthumb counter-preview"><img src="projects/istighfar-counter/assets/screenshots/play-store/01.webp" alt="Istighfar Counter main screen with the daily goal and Pocket Mode" loading="lazy"><div class="pthumb-shade"></div></div>
+          <div class="pbody"><div class="pname">ISTIGHFAR COUNTER</div>
+            <p class="pdesc">A calm, completely free and ad-free counter for daily istighfar. Count with taps or volume keys, use black-screen Pocket Mode, track your progress offline and export your own backup. English and Arabic (RTL) interface.</p>
+            <p class="pproof">1K+ Google Play downloads · free and ad-free</p>
+            <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags"><span class="ptag">KOTLIN</span><span class="ptag">JETPACK COMPOSE</span><span class="ptag">SQLITE</span></div>
+            <p class="ai-tools"><span>AI tools:</span>  Codex</p>
+            <div class="pactions">
+              <button class="btn-primary" onclick="event.stopPropagation();openGallery('istighfar',0)">VIEW SCREENSHOTS</button>
+              <a href="https://play.google.com/store/apps/details?id=com.istighfar.counter"
+                 target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="event.stopPropagation()">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                </svg>
+                PLAY STORE
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── STACKSPIRE ── -->
+        <div class="pcard cyan fi" onclick="openGallery('stackspire',0)">
+          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
+          <div class="pcard-bar"><span class="pcat">MOBILE GAME</span><span class="pstatus">LIVE ON GOOGLE PLAY</span></div>
+          <div class="pthumb mqos-preview stackspire-preview">
+            <img src="projects/stackspire/assets/screenshots/01-skyline.svg" alt="Stackspire endless mode — stacking a skyscraper at sunset" loading="lazy">
+            <img src="projects/stackspire/assets/screenshots/07-saturn.svg" alt="Stackspire Cosmic mode tower in front of a ringed planet" loading="lazy">
+            <img src="projects/stackspire/assets/screenshots/02-castle.svg" alt="Stackspire Castle tower style" loading="lazy">
+          </div>
+          <div class="pbody"><div class="pname">STACKSPIRE: TOWER BUILDER 3D</div>
+            <p class="pdesc">A one-tap 3D tower-stacking game, rebuilt in Godot: endless and Cosmic modes, 30 challenge stages, and Original / Castle / Glass towers in square or circular shapes. Time each drop, chase perfect streaks, stack to the sky.</p>
+            <p class="pproof">10+ Google Play downloads · playable web demo coming soon on itch.io</p>
+            <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags"><span class="ptag">GODOT 4</span><span class="ptag">GDSCRIPT</span><span class="ptag">ANDROID</span><span class="ptag">WEB</span></div>
+            <p class="ai-tools"><span>AI tools:</span> AI coding agents under my direction</p>
+            <div class="pactions">
+              <button class="btn-primary" onclick="event.stopPropagation();openGallery('stackspire',0)">VIEW SCREENSHOTS</button>
+              <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.flipcircuit.game" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">PLAY STORE</a>
+            </div>
+          </div>
+        </div>
 
         <!-- ── FOOTBALL TRIVIA - GOALDEN BALL ── -->
         <div class="pcard gold fi" onclick="openGallery('millionaire',0)">
@@ -764,8 +859,9 @@
 
           <div class="pbody">
             <div class="pname">FOOTBALL TRIVIA<br>– GOALDEN BALL</div>
-            <p class="pdesc">An immersive football trivia game inspired by "Who Wants to Be a Millionaire". Eight progressive difficulty tiers — Rookie to G.O.A.T. — with a full lifeline system, Icon collection, card packs, and daily rewards.</p>
-            <div class="pmeta-label">Built with</div><div class="ptags">
+            <p class="pdesc">An immersive football trivia game inspired by "Who Wants to Be a Millionaire". Eight progressive difficulty tiers — Rookie to G.O.A.T. — with a full lifeline system, Icon collection, card packs, and daily rewards. English and Arabic (RTL).</p>
+            <p class="pproof">50+ Google Play downloads · live since December 2024</p>
+            <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags">
               <span class="ptag">FLUTTER</span>
               <span class="ptag">DART</span>
               <span class="ptag">FIREBASE</span>
@@ -773,7 +869,7 @@
               <span class="ptag">FIGMA</span>
               <span class="ptag">ADMOB</span>
             </div>
-            <p class="ai-tools"><span>AI tools:</span> Cursor, Windsurf, Claude Code</p>
+            <p class="ai-tools"><span>AI tools:</span>  Cursor, Windsurf, Claude Code</p>
             <div class="pactions">
               <button class="btn-primary" onclick="event.stopPropagation();openGallery('millionaire',0)">VIEW SCREENSHOTS</button>
               <a href="https://play.google.com/store/apps/details?id=goat.football.trivia"
@@ -787,60 +883,6 @@
           </div>
         </div>
 
-        <!-- ── CONFIRMAL ── -->
-        <div class="pcard cyan fi" onclick="openGallery('confirmal',0)">
-          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
-          <div class="pcard-bar"><span class="pcat">WEB APPLICATION</span><span class="pstatus">LIVE WEBSITE</span></div>
-          <div class="pthumb"><img src="projects/confirmal/assets/preview.webp" alt="Confirmal public demo: capture, confirm, deliver and settle social-commerce orders" loading="lazy"><div class="pthumb-shade"></div></div>
-          <div class="pbody"><div class="pname">CONFIRMAL</div>
-            <p class="pdesc">An operations workspace for social-commerce sellers. Capture orders from customer conversations, coordinate delivery and track cash on delivery from collection through settlement.</p>
-            <div class="pmeta-label">Built with</div><div class="ptags"><span class="ptag">REACT</span><span class="ptag">VITE</span><span class="ptag">EXPRESS</span><span class="ptag">SUPABASE</span><span class="ptag">CLOUDFLARE</span></div>
-            <p class="ai-tools"><span>AI tools:</span> Codex</p>
-            <div class="pactions"><button class="btn-primary" onclick="event.stopPropagation();openGallery('confirmal',0)">VIEW PREVIEW</button><a class="btn-secondary" href="https://confirmal.com" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">VISIT WEBSITE</a></div>
-          </div>
-        </div>
-
-        <!-- ── STACKSPIRE ── -->
-        <div class="pcard cyan fi" onclick="openGallery('stackspire',0)">
-          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
-          <div class="pcard-bar"><span class="pcat">MOBILE GAME</span><span class="pstatus">LIVE ON GOOGLE PLAY</span></div>
-          <div class="pthumb mqos-preview stackspire-preview">
-            <img src="projects/stackspire/assets/screenshots/play-store/02.webp" alt="Stackspire tower stacking gameplay" loading="lazy">
-            <img src="projects/stackspire/assets/screenshots/play-store/01.webp" alt="Stackspire original, glass, and stone building styles" loading="lazy">
-            <img src="projects/stackspire/assets/screenshots/play-store/04.webp" alt="Stackspire round tower" loading="lazy">
-          </div>
-          <div class="pbody"><div class="pname">STACKSPIRE: SKYSCRAPER STACK</div>
-            <p class="pdesc">A one-tap Android arcade game about timing each drop to build higher. Chase perfect streaks, try different building styles, and keep clean and assisted scores separate.</p>
-            <div class="pactions">
-              <button class="btn-primary" onclick="event.stopPropagation();openGallery('stackspire',0)">VIEW SCREENSHOTS</button>
-              <a class="btn-secondary" href="https://play.google.com/store/apps/details?id=com.flipcircuit.game" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">PLAY STORE</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── ISTIGHFAR COUNTER ── -->
-        <div class="pcard gold fi" onclick="openGallery('istighfar',0)">
-          <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
-          <div class="pcard-bar"><span class="pcat">ANDROID APP</span><span class="pstatus">LIVE ON GOOGLE PLAY</span></div>
-          <div class="pthumb counter-preview"><img src="projects/istighfar-counter/assets/screenshots/play-store/01.webp" alt="Istighfar Counter main screen with the daily goal and Pocket Mode" loading="lazy"><div class="pthumb-shade"></div></div>
-          <div class="pbody"><div class="pname">ISTIGHFAR COUNTER</div>
-            <p class="pdesc">A calm, completely free and ad-free counter for daily istighfar. Count with taps or volume keys, use black-screen Pocket Mode, track your progress offline and export your own backup.</p>
-            <div class="pmeta-label">Built with</div><div class="ptags"><span class="ptag">KOTLIN</span><span class="ptag">JETPACK COMPOSE</span><span class="ptag">SQLITE</span></div>
-            <p class="ai-tools"><span>AI tools:</span> Codex</p>
-            <div class="pactions">
-              <button class="btn-primary" onclick="event.stopPropagation();openGallery('istighfar',0)">VIEW SCREENSHOTS</button>
-              <a href="https://play.google.com/store/apps/details?id=com.istighfar.counter"
-                 target="_blank" rel="noopener noreferrer" class="btn-secondary" onclick="event.stopPropagation()">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.5,12.92 20.16,13.19L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
-                </svg>
-                PLAY STORE
-              </a>
-            </div>
-
-          </div>
-        </div>
-
         <!-- ── MUSLIM QUEST OS ── -->
         <div class="pcard green fi" onclick="openGallery('muslimquest',0)">
           <div class="ca tl"></div><div class="ca tr"></div><div class="ca bl"></div><div class="ca br"></div>
@@ -848,14 +890,21 @@
           <div class="pthumb mqos-preview"><img src="projects/muslim-quest-os/assets/screenshots/01-system-briefing.webp" alt="Muslim Quest OS system briefing — in-development preview" loading="lazy"><img src="projects/muslim-quest-os/assets/screenshots/02-module-launcher.webp" alt="Muslim Quest OS module launcher — in-development preview" loading="lazy"><img src="projects/muslim-quest-os/assets/screenshots/03-prayer.webp" alt="Muslim Quest OS prayer — in-development preview" loading="lazy"></div>
           <div class="pbody"><div class="pname">MUSLIM QUEST OS</div>
             <p class="pdesc">A local-first Muslim practice companion bringing prayer windows, daily quests, Quran progress, dhikr and private worship records together. Still in development.</p>
-            <div class="pmeta-label">Built with</div><div class="ptags"><span class="ptag">REACT</span><span class="ptag">TYPESCRIPT</span><span class="ptag">TANSTACK START</span><span class="ptag">CAPACITOR</span></div>
-            <p class="ai-tools"><span>AI tools:</span> Codex</p>
+            <div class="pmeta-label">Built with — via AI agents under my direction</div><div class="ptags"><span class="ptag">REACT</span><span class="ptag">TYPESCRIPT</span><span class="ptag">TANSTACK START</span><span class="ptag">CAPACITOR</span></div>
+            <p class="ai-tools"><span>AI tools:</span>  Codex</p>
             <div class="pactions"><button class="btn-primary" onclick="event.stopPropagation();openGallery('muslimquest',0)">VIEW SCREENSHOTS</button><button class="btn-secondary" onclick="event.stopPropagation();openModal('muslimquest')">PROJECT DETAILS</button></div>
           </div>
         </div>
-
-
       </div>
+
+      <section class="skills-section fi" aria-labelledby="skills-title">
+        <h2 id="skills-title">Languages &amp; skills</h2>
+        <div class="skills-grid">
+          <div><h3>LANGUAGES</h3><p>Arabic — native (Modern Standard Arabic + Moroccan Darija)<br>English — C1<br>French — A2–B1</p></div>
+          <div><h3>PRODUCT BUILDING</h3><p>Product direction, feature and data design, directing AI coding agents (Codex, Claude Code, Cursor, Windsurf), testing and iterating to release.</p></div>
+          <div><h3>QA, RELEASE &amp; LOCALIZATION</h3><p>Manual QA and release on Google Play and the web; Arabic localization and RTL product copy; translator / scanlation editor (2023–2024).</p></div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -866,7 +915,7 @@
       <div class="sec-header fi">
         <div class="sec-eyebrow">GET IN TOUCH</div>
         <h1 class="sec-title">CONTACT</h1>
-        <p class="sec-body">Open to collaborations, freelance projects and new opportunities.</p>
+        <p class="sec-body">Open to remote roles in AI product building, Arabic AI / localization, and support. Available immediately, up to 40h/week, based in Tangier, Morocco (UTC+0).</p>
       </div>
 
       <div class="profile-panel fi">
@@ -874,14 +923,14 @@
           <div class="dev-av">ST</div>
           <div>
             <div class="dev-name">SAAD TAIBI</div>
-            <div class="dev-role">AI-Native Software Developer</div>
-            <div class="dev-loc">TANGIER, MOROCCO</div>
+            <div class="dev-role">AI-Assisted Product Builder</div>
+            <div class="dev-loc">TANGIER, MOROCCO (UTC+0)</div>
           </div>
         </div>
 
         <section class="about-section" aria-labelledby="about-title">
           <h2 id="about-title">About</h2>
-          <p>I'm a developer based in Tangier with a Computer Networks diploma, building apps with AI-assisted workflows. I ship real products end to end, from idea and design to Google Play and live web apps.</p>
+          <p>I'm an AI-assisted product builder based in Tangier with a Computer Networks diploma (Bac+2). I direct AI coding agents to ship real products end to end — a live SaaS and three published Android apps — and I own product decisions, testing and releases. Native Arabic speaker (MSA + Moroccan Darija), English C1, French A2–B1.</p>
         </section>
 
         <div class="contact-grid">
@@ -902,6 +951,13 @@
               </div>
             </div>
           </div>
+          <a href="https://www.linkedin.com/in/saad-taibi-3a2b87343" target="_blank" rel="noopener noreferrer" class="citem">
+            <div class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 0 1 4 0v3"/></svg></div>
+            <div>
+              <div class="clbl">LINKEDIN</div>
+              <div class="cval cval-link">linkedin.com/in/saad-taibi-3a2b87343</div>
+            </div>
+          </a>
           <a href="https://github.com/saadhat" target="_blank" rel="noopener noreferrer" class="citem">
             <div class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.6c0-1 .15-1.45-.5-2 3.3-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 19.5 5 5 5 0 0 0 19.4 2S17.8 2 15.5 3.8a13.2 13.2 0 0 0-7 0C6.2 2 4.6 2 4.6 2A5 5 0 0 0 4.5 5 5.4 5.4 0 0 0 3 8.4c0 5.4 3.2 6.6 6.5 7-.65.55-.5 1-.5 2V21"/><path d="M9 18.5a5 5 0 0 0 6 0"/></svg></div>
             <div>
@@ -917,12 +973,26 @@
             </div>
           </a>
         </div>
+
+        <div class="code-access">
+          <p><strong>Want to see the code?</strong> My project source lives in private repositories. I'm happy to do a live walkthrough, or grant read access to verified recruiters on request — just ask.</p>
+          <a class="cta" href="mailto:saadhat10@gmail.com?subject=Code%20access%20request%20%E2%80%94%20portfolio">REQUEST CODE ACCESS / WALKTHROUGH</a>
+        </div>
       </div>
 
     </div>
   </div>
 
 </main>
+
+<footer class="site-footer">
+  <span>Saad Taibi — AI-Assisted Product Builder</span>
+  <span>Tangier, Morocco (UTC+0)</span>
+  <a href="mailto:saadhat10@gmail.com">saadhat10@gmail.com</a>
+  <a href="assets/Saad_Taibi_CV_EN.pdf" download="Saad_Taibi_CV_EN.pdf">CV (EN PDF)</a>
+  <a href="https://www.linkedin.com/in/saad-taibi-3a2b87343" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <a href="https://github.com/saadhat" target="_blank" rel="noopener noreferrer">GitHub</a>
+</footer>
 
 
 
@@ -981,68 +1051,30 @@ let projectImages={};
 function initImages(){
   projectImages={
     millionaire:[
-      {src:'projects/goalden-ball/assets/icon.webp',title:'Football Trivia - Goalden Ball',description:'Current app icon'},
-      {src:'projects/goalden-ball/assets/screenshots/home.jpg',                       title:'Home Screen',                description:'Main screen with Play button'},
-      {src:'projects/goalden-ball/assets/screenshots/loading screen.jpg',             title:'Loading Screen',             description:'Animated ball rolling on goalpost'},
-      {src:'projects/goalden-ball/assets/screenshots/shop.jpg',                       title:'Shop',                       description:'In-game shop with purchasable items and daily rewards'},
-      {src:'projects/goalden-ball/assets/screenshots/leaderboard.jpg',                title:'Leaderboard',                description:'High scores and player rankings'},
-      {src:'projects/goalden-ball/assets/screenshots/ads.jpg',                        title:'Rewarded Ads',               description:'Rewarded ads for lifelines and ruby currency'},
-      {src:'projects/goalden-ball/assets/screenshots/training.jpg',                   title:'Training',                   description:'Daily training missions — 5 per day'},
-      {src:'projects/goalden-ball/assets/screenshots/settings.jpg',                   title:'Settings',                   description:'Language, sound, music and notification controls'},
-      {src:'projects/goalden-ball/assets/screenshots/customer service.jpg',           title:'Customer Service',           description:'Player support overlay'},
-      {src:'projects/goalden-ball/assets/screenshots/profile stats.jpg',              title:'Profile — Stats',            description:'Radar chart with category statistics'},
-      {src:'projects/goalden-ball/assets/screenshots/profile friends.jpg',            title:'Profile — Friends',          description:'Friends list and player interactions'},
-      {src:'projects/goalden-ball/assets/screenshots/achievements.jpg',               title:'Achievements',               description:'Milestones and rewards system'},
-      {src:'projects/goalden-ball/assets/screenshots/icons.jpg',                      title:'Icons',                      description:'Football Icon collection frames'},
-      {src:'projects/goalden-ball/assets/screenshots/icons overlay.jpg',              title:'Icon Detail',                description:'Name, role, background story and star rating'},
-      {src:'projects/goalden-ball/assets/screenshots/icons overlay2.jpg',             title:'Icon — Locked State',        description:'Locked Icon display'},
-      {src:'projects/goalden-ball/assets/screenshots/icons level up animation.jpg',   title:'Icon Level Up',              description:'Stars filling animation on level-up'},
-      {src:'projects/goalden-ball/assets/screenshots/card overlay state1.jpg',        title:'Card Pack — Locked',         description:'Card Pack in locked state'},
-      {src:'projects/goalden-ball/assets/screenshots/card overlay state2.jpg',        title:'Card Pack — Timer',          description:'Unlock cooldown timer phase'},
-      {src:'projects/goalden-ball/assets/screenshots/card overlay preview.jpg',       title:'Card Pack — Preview',        description:'Previewing pack rewards'},
-      {src:'projects/goalden-ball/assets/screenshots/card animation.jpg',             title:'Card Animation',             description:'Card Pack animation before opening'},
-      {src:'projects/goalden-ball/assets/screenshots/card animation 2.jpg',           title:'Card Animation 2',           description:'Card sliding up after opening'},
-      {src:'projects/goalden-ball/assets/screenshots/card animation 3.jpg',           title:'Card Animation 3',           description:'Card turning to reveal prize'},
-      {src:'projects/goalden-ball/assets/screenshots/card animation 4.jpg',           title:'Card Animation 4',           description:'Grid phase'},
-      {src:'projects/goalden-ball/assets/screenshots/rookie page.jpg',                title:'Rookie Tier',                description:'Tier overview with Play button'},
-      {src:'projects/goalden-ball/assets/screenshots/rookie money ladder.jpg',        title:'Rookie — Reward Ladder',     description:'Reward per question'},
-      {src:'projects/goalden-ball/assets/screenshots/rookie ingame.jpg',              title:'Rookie — In Game',           description:'Quiz interface'},
-      {src:'projects/goalden-ball/assets/screenshots/amateur page.jpg',               title:'Amateur Tier',               description:'Amateur tier overview'},
-      {src:'projects/goalden-ball/assets/screenshots/amateur money ladder.jpg',       title:'Amateur — Reward Ladder',    description:'Amateur reward structure'},
-      {src:'projects/goalden-ball/assets/screenshots/amateur ingame.jpg',             title:'Amateur — In Game',          description:'Amateur quiz interface'},
-      {src:'projects/goalden-ball/assets/screenshots/pro page.jpg',                   title:'Pro Tier',                   description:'Pro tier overview'},
-      {src:'projects/goalden-ball/assets/screenshots/pro money ladder.jpg',           title:'Pro — Reward Ladder',        description:'Pro reward structure'},
-      {src:'projects/goalden-ball/assets/screenshots/pro ingame.jpg',                 title:'Pro — In Game',              description:'Pro quiz interface'},
-      {src:'projects/goalden-ball/assets/screenshots/star page.jpg',                  title:'Star Tier',                  description:'Star tier overview'},
-      {src:'projects/goalden-ball/assets/screenshots/star money ladder.jpg',          title:'Star — Reward Ladder',       description:'Star reward structure'},
-      {src:'projects/goalden-ball/assets/screenshots/star ingame.jpg',                title:'Star — In Game',             description:'Star quiz interface'},
-      {src:'projects/goalden-ball/assets/screenshots/world class page.jpg',           title:'World Class Tier',           description:'World Class overview'},
-      {src:'projects/goalden-ball/assets/screenshots/world class money ladder.jpg',   title:'World Class — Ladder',       description:'World Class rewards'},
-      {src:'projects/goalden-ball/assets/screenshots/world class ingame.jpg',         title:'World Class — In Game',      description:'World Class interface'},
-      {src:'projects/goalden-ball/assets/screenshots/super star page.jpg',            title:'Super Star Tier',            description:'Super Star overview'},
-      {src:'projects/goalden-ball/assets/screenshots/super star money ladder.jpg',    title:'Super Star — Ladder',        description:'Super Star rewards'},
-      {src:'projects/goalden-ball/assets/screenshots/super star ingame.jpg',          title:'Super Star — In Game',       description:'Super Star interface'},
-      {src:'projects/goalden-ball/assets/screenshots/galacticos page.jpg',            title:'Galácticos Tier',            description:'Galácticos overview'},
-      {src:'projects/goalden-ball/assets/screenshots/galacticos money ladder.jpg',    title:'Galácticos — Ladder',        description:'Galácticos rewards'},
-      {src:'projects/goalden-ball/assets/screenshots/galacticos ingame.jpg',          title:'Galácticos — In Game',       description:'Galácticos interface'},
-      {src:'projects/goalden-ball/assets/screenshots/goat page.jpg',                  title:'G.O.A.T. Tier',              description:'G.O.A.T. tier overview'},
-      {src:'projects/goalden-ball/assets/screenshots/goat money ladder.jpg',          title:'G.O.A.T. — Ladder',          description:'G.O.A.T. rewards'},
-      {src:'projects/goalden-ball/assets/screenshots/goat ingame.jpg',                title:'G.O.A.T. — In Game',         description:'G.O.A.T. quiz interface'},
-      {src:'projects/goalden-ball/assets/screenshots/ask icon.jpg',                   title:'Ask an Icon',                description:'Ask an Icon lifeline list'},
-      {src:'projects/goalden-ball/assets/screenshots/ask icon answer.jpg',            title:'Ask an Icon — Answer',       description:'Icon answer overlay (100% confidence)'},
-      {src:'projects/goalden-ball/assets/screenshots/fans vote.jpg',                  title:'Fans Vote',                  description:'Percentage-based audience poll lifeline'},
-      {src:'projects/goalden-ball/assets/screenshots/var 1.jpg',                      title:'VAR Lifeline',               description:'VAR review — checking answer phase'},
-      {src:'projects/goalden-ball/assets/screenshots/var 2.jpg',                      title:'VAR Decision',               description:'VAR final decision overlay'},
-      {src:'projects/goalden-ball/assets/screenshots/daily rewards.jpg',              title:'Daily Rewards',              description:'28-day login calendar with progressive rewards'},
-      {src:'projects/goalden-ball/assets/video/Gameplay.mp4',                   title:'Gameplay Video',             description:'Full gameplay walkthrough'}
+      {src:'projects/goalden-ball/assets/screenshots/home.jpg',title:'Home Screen',description:'Main screen with Play button'},
+      {src:'projects/goalden-ball/assets/screenshots/goat ingame.jpg',title:'G.O.A.T. Tier — In Game',description:'Quiz interface at the highest tier'},
+      {src:'projects/goalden-ball/assets/screenshots/ask icon.jpg',title:'Ask an Icon',description:'Ask an Icon lifeline'},
+      {src:'projects/goalden-ball/assets/screenshots/fans vote.jpg',title:'Fans Vote',description:'Percentage-based audience poll lifeline'},
+      {src:'projects/goalden-ball/assets/screenshots/var 1.jpg',title:'VAR Lifeline',description:'VAR review — checking answer phase'},
+      {src:'projects/goalden-ball/assets/screenshots/icons.jpg',title:'Icons',description:'Football Icon collection'},
+      {src:'projects/goalden-ball/assets/screenshots/daily rewards.jpg',title:'Daily Rewards',description:'28-day login calendar with progressive rewards'},
+      {src:'projects/goalden-ball/assets/video/Gameplay.mp4',title:'Gameplay Video',description:'Full gameplay walkthrough'}
     ],
     muslimquest:[{"src": "projects/muslim-quest-os/assets/screenshots/01-system-briefing.webp", "title": "System briefing", "description": "Current prayer window, daily quests and Quran continuation — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/02-module-launcher.webp", "title": "Module launcher", "description": "The current Muslim Quest OS module launcher — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/03-prayer.webp", "title": "Prayer", "description": "Prayer module in its clean default state — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/04-quran-library.webp", "title": "Quran library", "description": "Quran library and reading progress — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/05-dhikr.webp", "title": "Dhikr", "description": "Contextual dhikr dashboard — in development"}, {"src": "projects/muslim-quest-os/assets/screenshots/06-dua-library.webp", "title": "Dua library", "description": "Dua library in its clean default state — in development"}],
-    confirmal:[{src:'projects/confirmal/assets/preview.webp',title:'Confirmal',description:'Public demo of the order-to-settlement workflow'}],
+    confirmal:[
+      {src:'projects/confirmal/assets/preview.webp',title:'Confirmal',description:'Order-to-settlement workflow overview'},
+      {src:'projects/confirmal/assets/screenshots/quick-entry.svg',title:'Quick Entry',description:'Capture an order with customer, items, variants and payment method'},
+      {src:'projects/confirmal/assets/screenshots/delivery-handoff.svg',title:'Delivery Handoff',description:'Assign a driver and track the delivery against the order'},
+      {src:'projects/confirmal/assets/screenshots/cod-overview.svg',title:'COD Overview',description:'Track cash on delivery from collection through settlement'}
+    ],
     stackspire:[
-      {"src": "projects/stackspire/assets/screenshots/play-store/02.webp", "title": "Stack to the Sky", "description": "Tap to time each drop and build a taller tower."},
-      {"src": "projects/stackspire/assets/screenshots/play-store/01.webp", "title": "Building Styles", "description": "Choose from Original, Glass, and Stone styles."},
-      {"src": "projects/stackspire/assets/screenshots/play-store/03.webp", "title": "Perfect Streaks", "description": "Line up your drops to build a perfect streak."},
-      {"src": "projects/stackspire/assets/screenshots/play-store/04.webp", "title": "Round Towers", "description": "A different tower shape to stack."},
+      {src:'projects/stackspire/assets/screenshots/01-skyline.svg',title:'Endless — Skyline',description:'Stack a skyscraper over the city at sunset'},
+      {src:'projects/stackspire/assets/screenshots/07-saturn.svg',title:'Cosmic Mode',description:'Gravity and speed change as your tower leaves Earth'},
+      {src:'projects/stackspire/assets/screenshots/03-orbit.svg',title:'Cosmic — Circular Tower',description:'Circular towers in orbit'},
+      {src:'projects/stackspire/assets/screenshots/02-castle.svg',title:'Castle Tower',description:'Castle style in a medieval town'},
+      {src:'projects/stackspire/assets/screenshots/04-challenge.svg',title:'Challenge Stages',description:'30 stages with floor targets and star goals'},
+      {src:'projects/stackspire/assets/screenshots/05-glass.svg',title:'Glass Tower',description:'Glass style by the harbor'},
+      {src:'projects/stackspire/assets/screenshots/06-towers.svg',title:'Tower Collection',description:'Original, Castle and Glass — square or circular'}
     ],
     istighfar:[
       {"src": "projects/istighfar-counter/assets/screenshots/play-store/01.webp", "title": "Counter and Pocket Mode", "description": "Count at your pace and use Pocket Mode when you need it."},
@@ -1118,6 +1150,7 @@ function updateGalleryImage(){
   document.getElementById('galleryDescription').textContent=cur.description;
   document.getElementById('currentImageIndex').textContent=currentImageIndex+1;
   document.getElementById('totalImages').textContent=imgs.length;
+  document.querySelectorAll('.gallery-nav').forEach(b=>b.style.display=imgs.length>1?'':'none');
   img.classList.remove('zoomed'); isZoomed=false;
   const info=document.getElementById('galleryInfo');
   info.style.display=(hiddenInfo[currentProjectId]&&hiddenInfo[currentProjectId][currentImageIndex])?'none':'block';
@@ -1178,15 +1211,15 @@ function openModal(pid){
     },
     confirmal:{
       title:'CONFIRMAL',
-      desc:'An operations workspace for social-commerce sellers, from the first customer message to delivery and cash settlement.',
-      features:['Order capture and confirmation','Delivery coordination','Cash-on-delivery collection and settlement tracking','Live website: confirmal.com'],
-      tech:['Web application']
+      desc:'A live SaaS operations workspace for social-commerce / cash-on-delivery sellers, built solo in 2–3 months by directing AI coding agents — from the first customer message to delivery and cash settlement. No customer traction is claimed yet; the product is live and demoable at confirmal.com.',
+      features:['Quick Entry order capture from WhatsApp / Instagram / phone conversations','Buyer confirmation links — customers confirm or correct their own details','Delivery coordination and driver workflow','Cash-on-delivery collection, settlement and attention queue','Inventory, variants, stores and team access','Live website: confirmal.com'],
+      tech:['React','TypeScript','Supabase','Cloudflare','Vite']
     },
     stackspire:{
-      title:'STACKSPIRE: SKYSCRAPER STACK',
-      desc:'An independently published Android arcade game centered on timing, high scores, and perfect streaks.',
-      features:['One-tap block placement','Several tower styles and shapes','Separate clean and assisted results'],
-      tech:[],
+      title:'STACKSPIRE: TOWER BUILDER 3D',
+      desc:'A one-tap 3D tower-stacking game, rebuilt in Godot and published on Google Play (10+ downloads). A playable web demo is coming soon on itch.io.',
+      features:['Endless mode and Cosmic mode with changing gravity and speed','30 challenge stages with floor targets and star goals','Original, Castle and Glass towers — square or circular','Perfect-streak timing gameplay','Android release live; web version in preparation'],
+      tech:['Godot 4','GDScript','Android','Web'],
       storeLink:'https://play.google.com/store/apps/details?id=com.flipcircuit.game'
     },
     istighfar:{
@@ -1213,6 +1246,8 @@ function openModal(pid){
     <ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
     ${p.tech.length ? `<h3>TECH STACK</h3><div class="tech-stack">${p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>` : ''}
     ${p.link ? `<p style="margin-top:24px"><a href="${p.link}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">${p.linkLabel}</a></p>` : ''}
+    <p style="margin-top:24px;color:var(--txt2);font-size:14px;line-height:1.6">Source is in a private repository. Happy to share a walkthrough, or grant read access to verified recruiters on request.</p>
+    <p style="margin-top:10px"><a href="mailto:saadhat10@gmail.com?subject=${encodeURIComponent('Code access request — '+p.title)}" style="color:var(--cyan)">REQUEST CODE ACCESS / WALKTHROUGH</a></p>
     ${pid === 'istighfar' ? `<section class="detail-support" aria-labelledby="detail-support-title">
       <h3 id="detail-support-title">OPTIONAL SUPPORT</h3>
       <p><strong>Free and ad-free, always.</strong> If Istighfar Counter helps your daily practice and you'd like to support its development, you can leave an optional tip. It's never required, and it doesn't unlock anything.</p>
@@ -1240,7 +1275,8 @@ window.onclick=e=>{
   if(e.target===document.getElementById('imageGallery')) closeGallery();
 };
 document.addEventListener('DOMContentLoaded',()=>{
-  initImages(); showPage('work');
+  initImages(); showPage(location.hash==='#contact'?'contact':'work');
+  window.addEventListener('hashchange',()=>showPage(location.hash==='#contact'?'contact':'work'));
   document.querySelectorAll('.pcard').forEach(card=>{
     card.tabIndex=0;card.setAttribute('role','group');card.setAttribute('aria-label',card.querySelector('.pname').innerText.replace(/\s+/g,' '));
     card.addEventListener('keydown',event=>{if(event.target===card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();card.click();}});
