@@ -2,3 +2,4 @@ google.com, pub-6166170324911232, DIRECT, f08c47fec0942fa0
 appodeal.com, 443820, DIRECT
 bidmachine.io, 1, DIRECT
 bidmachine.io, 466, DIRECT
+inmobi.com, 129fec1f89234ddca0aa243d38e4c58d, DIRECT, 83e75a7ae333ca9d
