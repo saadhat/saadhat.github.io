@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Retreat Host Reply Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3f6f0;
+        --surface: #ffffff;
+        --surface-soft: #eef3ea;
+        --ink: #1e2b24;
+        --muted: #5d6d61;
+        --line: #d8e1d4;
+        --accent: #2e6b4c;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2ecdd;
+        --clay: #bc6238;
+        --clay-soft: #f7e8de;
+        --chip: #e7efe2;
+        --shadow: 0 10px 30px rgba(35, 61, 45, 0.08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111713;
+          --surface: #1a221c;
+          --surface-soft: #212b23;
+          --ink: #e9f0e9;
+          --muted: #a7b7aa;
+          --line: #314036;
+          --accent: #8fc7a5;
+          --accent-ink: #12241a;
+          --accent-soft: #26382c;
+          --clay: #e09a72;
+          --clay-soft: #38291f;
+          --chip: #26382c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 20px 40px;
+      }
+
+      /* ---------- Intro ---------- */
+      .intro {
+        display: flex;
+        gap: 28px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 26px;
+      }
+      .intro-text { max-width: 640px; }
+      .for-hosts {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 999px;
+        padding: 4px 12px;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(32px, 5.2vw, 46px);
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        margin: 0 0 12px;
+      }
+      .lede { margin: 0; color: var(--muted); font-size: 17px; max-width: 34em; }
+      .arch { flex: 0 0 auto; }
+      @media (max-width: 720px) {
+        .arch { display: none; }
+        .intro { margin-bottom: 20px; }
+      }
+
+      /* ---------- Layout ---------- */
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      @media (max-width: 880px) {
+        .layout { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .card h2 {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 4px;
+      }
+      .card .hint { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+
+      /* ---------- Form ---------- */
+      label.field { display: block; margin-bottom: 14px; }
+      label.field > span {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      label.field > span small { font-weight: 400; color: var(--muted); }
+      input[type="text"],
+      input[type="number"],
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 13px;
+        min-height: 44px;
+      }
+      textarea { resize: vertical; line-height: 1.55; }
+      input:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+        border-color: var(--accent);
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+      }
+      @media (max-width: 520px) {
+        .grid-2 { grid-template-columns: 1fr; }
+        .grid-2 .keep-half { grid-column: auto; }
+      }
+      .grid-2 .span-2 { grid-column: 1 / -1; }
+
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .presets .presets-label { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+      .preset-btn {
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--chip);
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 8px 14px;
+        min-height: 36px;
+        cursor: pointer;
+      }
+      .preset-btn:hover { border-color: var(--accent); }
+
+      .detected { margin: -4px 0 16px; font-size: 13.5px; color: var(--muted); }
+      .detected .chips { display: inline-flex; flex-wrap: wrap; gap: 6px; vertical-align: middle; margin-left: 4px; }
+      .chip {
+        background: var(--clay-soft);
+        color: var(--clay);
+        font-weight: 600;
+        font-size: 12.5px;
+        border-radius: 999px;
+        padding: 3px 10px;
+      }
+
+      fieldset.tone { border: 0; margin: 0 0 16px; padding: 0; }
+      fieldset.tone legend { font-size: 13.5px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+      .tone-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        background: var(--surface-soft);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 6px;
+      }
+      .tone-row label {
+        position: relative;
+        text-align: center;
+        font-weight: 600;
+        font-size: 14.5px;
+        color: var(--muted);
+        border-radius: 10px;
+        padding: 10px 6px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .tone-row input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      .tone-row label:has(input:checked) {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 2px 8px rgba(35, 61, 45, 0.12);
+      }
+      .tone-row label:has(input:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      details.optional { margin-bottom: 18px; }
+      details.optional summary {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+        cursor: pointer;
+        padding: 10px 0;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      details.optional .optional-body { padding-top: 4px; }
+
+      .generate-btn {
+        width: 100%;
+        font: inherit;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: var(--accent-ink);
+        background: var(--accent);
+        border: 0;
+        border-radius: 14px;
+        padding: 15px 20px;
+        min-height: 54px;
+        cursor: pointer;
+      }
+      .generate-btn:hover { filter: brightness(1.06); }
+      .generate-btn:active { transform: translateY(1px); }
+      .privacy-note {
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* ---------- Outputs ---------- */
+      .outputs { display: grid; gap: 22px; }
+      @media (min-width: 881px) {
+        .outputs { position: sticky; top: 20px; }
+      }
+      .output-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 4px;
+      }
+      .output-head h2 { margin-bottom: 0; }
+      .when {
+        display: inline-block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--clay);
+        background: var(--clay-soft);
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin-bottom: 8px;
+      }
+      .copy-btn {
+        flex: 0 0 auto;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid transparent;
+        border-radius: 12px;
+        padding: 10px 16px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); }
+      .copy-btn.copied { background: var(--accent); color: var(--accent-ink); }
+      .output-text {
+        background: var(--surface-soft);
+        border-color: var(--line);
+        font-size: 15.5px;
+        min-height: 120px;
+      }
+      .output-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .stale {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        background: var(--clay-soft);
+        color: var(--clay);
+        font-weight: 600;
+        font-size: 14px;
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      .stale.show { display: flex; }
+      .review-note { font-size: 13.5px; color: var(--muted); margin: 0; padding: 0 4px; }
+
+      footer {
+        margin-top: 34px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13.5px;
+        text-align: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="intro">
+        <div class="intro-text">
+          <span class="for-hosts">For retreat hosts</span>
+          <h1>Reply to guest inquiries in under a minute.</h1>
+          <p class="lede">
+            Paste a guest&rsquo;s message, add your retreat details, and get a
+            ready-to-send reply that answers their questions &mdash; plus a
+            gentle follow-up for three days later.
+          </p>
+        </div>
+        <svg class="arch" width="150" height="190" viewBox="0 0 150 190" aria-hidden="true" focusable="false">
+          <path d="M10 190 V80 A65 65 0 0 1 140 80 V190 Z" fill="var(--accent-soft)" />
+          <circle cx="75" cy="78" r="24" fill="var(--clay)" opacity="0.85" />
+          <path d="M10 150 Q45 118 75 142 T140 138 V190 H10 Z" fill="var(--accent)" opacity="0.55" />
+          <path d="M10 168 Q50 140 85 160 T140 158 V190 H10 Z" fill="var(--accent)" opacity="0.8" />
+        </svg>
+      </header>
+
+      <div class="layout">
+        <!-- ===================== FORM ===================== -->
+        <section class="card" aria-labelledby="form-heading">
+          <h2 id="form-heading">1. Guest inquiry &amp; your details</h2>
+          <p class="hint">An example is filled in &mdash; just press generate, or paste a real inquiry.</p>
+
+          <div class="presets" role="group" aria-label="Example inquiries">
+            <span class="presets-label">Try an example:</span>
+            <button type="button" class="preset-btn" data-preset="0">Beginner &amp; vegan</button>
+            <button type="button" class="preset-btn" data-preset="1">Price &amp; solo travel</button>
+            <button type="button" class="preset-btn" data-preset="2">Booking with a sister</button>
+          </div>
+
+          <label class="field">
+            <span>Guest&rsquo;s message</span>
+            <textarea id="inquiry" rows="6">Hi, I'm Emma. I've never done yoga before and I'm not very flexible — is this retreat suitable for beginners? I'm vegan, travelling solo, and wondering how I get there from the airport. Do you still have space, and how much is the deposit to reserve a spot? Thanks!</textarea>
+          </label>
+
+          <p class="detected" aria-live="polite">
+            <span id="detected-label">Spotted in this inquiry:</span>
+            <span class="chips" id="detected-chips"></span>
+          </p>
+
+          <div class="grid-2">
+            <label class="field span-2">
+              <span>Retreat name</span>
+              <input type="text" id="retreat" value="Sunrise Yoga &amp; Meditation Retreat" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Your first name</span>
+              <input type="text" id="host" value="Maya" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Location</span>
+              <input type="text" id="location" value="Ubud, Bali" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Dates</span>
+              <input type="text" id="dates" value="March 14–20, 2027" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Price</span>
+              <input type="text" id="price" value="$1,450 per person" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Spots left <small>(0 = fully booked)</small></span>
+              <input type="number" id="spots" value="3" min="0" max="99" inputmode="numeric" />
+            </label>
+          </div>
+
+          <fieldset class="tone">
+            <legend>Tone</legend>
+            <div class="tone-row">
+              <label><input type="radio" name="tone" value="warm" checked />Warm</label>
+              <label><input type="radio" name="tone" value="professional" />Professional</label>
+              <label><input type="radio" name="tone" value="short" />Short &amp; sweet</label>
+            </div>
+          </fieldset>
+
+          <details class="optional">
+            <summary>More details (optional, makes replies complete)</summary>
+            <div class="optional-body">
+              <label class="field">
+                <span>Deposit to reserve</span>
+                <input type="text" id="deposit" value="$300" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Airport transfer</span>
+                <input type="text" id="transfer" value="we can arrange a private pickup from Ngurah Rai Airport — about 75 minutes, $35 each way" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Cancellation policy</span>
+                <input type="text" id="cancellation" value="full refund of your deposit up to 45 days before the retreat; after that, your deposit can move to a future date" autocomplete="off" />
+              </label>
+            </div>
+          </details>
+
+          <button type="button" class="generate-btn" id="generate">Generate replies</button>
+          <p class="privacy-note">
+            Runs entirely in your browser &mdash; guest messages never leave this page.
+            Press generate again for a different phrasing.
+          </p>
+        </section>
+
+        <!-- ===================== OUTPUTS ===================== -->
+        <div class="outputs">
+          <p class="stale" id="stale" role="status">
+            Details changed &mdash; press &ldquo;Generate replies&rdquo; to update the messages below.
+          </p>
+
+          <section class="card" aria-labelledby="reply-heading">
+            <span class="when">Send now</span>
+            <div class="output-head">
+              <h2 id="reply-heading">2. Your reply</h2>
+              <button type="button" class="copy-btn" data-copy="reply-text">Copy reply</button>
+            </div>
+            <p class="hint">Edit anything before sending &mdash; it&rsquo;s your voice.</p>
+            <textarea class="output-text" id="reply-text" rows="12" aria-label="Generated reply, editable"></textarea>
+            <div class="output-meta">
+              <span id="reply-count"></span>
+              <span id="reply-brackets"></span>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="followup-heading">
+            <span class="when">Send in 3 days if no reply</span>
+            <div class="output-head">
+              <h2 id="followup-heading">3. Gentle follow-up</h2>
+              <button type="button" class="copy-btn" data-copy="followup-text">Copy follow-up</button>
+            </div>
+            <p class="hint">A soft nudge, no pressure &mdash; most bookings need one.</p>
+            <textarea class="output-text" id="followup-text" rows="7" aria-label="Generated follow-up message, editable"></textarea>
+            <div class="output-meta">
+              <span id="followup-count"></span>
+              <span id="followup-brackets"></span>
+            </div>
+          </section>
+
+          <p class="review-note">
+            Always give the reply a quick read before sending, especially prices,
+            dates and anything in [brackets] &mdash; those are details only you can fill in.
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        Built by Saad Taibi with Muse (Meta AI) as the coding agent — scoped, tested and iterated by Saad.
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+
+      /* ============================================================
+         Retreat Host Reply Generator
+         Client-side template logic: detect what the guest asked,
+         answer each point with the host's own details, in the
+         chosen tone. No backend, no API keys.
+         ============================================================ */
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      var PRESETS = [
+        "Hi, I'm Emma. I've never done yoga before and I'm not very flexible — is this retreat suitable for beginners? I'm vegan, travelling solo, and wondering how I get there from the airport. Do you still have space, and how much is the deposit to reserve a spot? Thanks!",
+        "Hello, this is Daniel. I'm interested in the March retreat but travelling alone — do other guests come solo? What's included in the price, and is there Wi-Fi if I need to check work emails? Also, what is your cancellation policy?",
+        "Hi Maya, I'm Sofia and I'd love to join with my sister. Are there still spots left for us? We'd prefer a shared room. How do we pay to secure our places, and when is the balance due?"
+      ];
+
+      /* ---------- helpers ---------- */
+      function clean(s) { return (s || "").trim().replace(/\s+/g, " "); }
+      function fragment(s) { return clean(s).replace(/\.+$/, ""); }
+      function pick(arr, i) { return arr[((i % arr.length) + arr.length) % arr.length]; }
+
+      function guestName(inquiry) {
+        /* "I'm Emma" / "this is Daniel" — but not "I'm interested":
+           the captured word must be capitalised in the original. */
+        var m = inquiry.match(/\b(?:i['’]?m|i am|my name is|this is)\s+([A-Za-z][a-z]{1,20})\b/i);
+        if (!m || !/^[A-Z]/.test(m[1])) return "";
+        var stop = ["interested", "looking", "wondering", "hoping", "planning", "coming", "writing", "travelling", "traveling", "vegan", "vegetarian", "new", "sorry", "just", "also", "very", "really", "not", "here", "there"];
+        return stop.indexOf(m[1].toLowerCase()) === -1 ? m[1] : "";
+      }
+
+      function readData() {
+        var spotsRaw = clean($("spots").value);
+        var spots = spotsRaw === "" ? null : parseInt(spotsRaw, 10);
+        if (spots !== null && (isNaN(spots) || spots < 0)) spots = null;
+        return {
+          inquiry: $("inquiry").value.trim(),
+          retreat: clean($("retreat").value) || "our retreat",
+          host: clean($("host").value),
+          location: clean($("location").value),
+          dates: clean($("dates").value),
+          price: clean($("price").value),
+          spots: spots,
+          deposit: fragment($("deposit").value),
+          transfer: fragment($("transfer").value),
+          cancellation: fragment($("cancellation").value),
+          tone: document.querySelector('input[name="tone"]:checked').value
+        };
+      }
+
+      function spotsPhrase(d) {
+        if (d.spots === null) return "";
+        if (d.spots === 0) return "fully booked";
+        if (d.spots === 1) return "just 1 spot left";
+        return d.spots + " spots left";
+      }
+
+      /* ---------- topic detection + answers ----------
+         Each topic: label for the "spotted" chips, a regex, and an
+         answer per tone built from the host's details. */
+      var TOPICS = [
+        {
+          id: "availability", label: "Dates & availability",
+          re: /\b(available|availability|still have (a )?(space|spot|room)|space left|any (space|room|spots?)|when is|what dates|dates\?)/i,
+          answer: function (d) {
+            if (d.spots === 0) return {
+              warm: "I'm so sorry — " + (d.dates || "those dates") + " is now fully booked. I'd love to add you to the waitlist, as places do sometimes open up, and I'll write to you first if one does.",
+              professional: "Thank you for checking. Unfortunately, " + (d.dates || "those dates") + " is now fully booked. I can add you to the waitlist and contact you first if a place opens.",
+              short: "Sorry — " + (d.dates || "those dates") + " is fully booked. Shall I add you to the waitlist?"
+            };
+            var where = d.location ? " in " + d.location : "";
+            var when = d.dates ? " for " + d.dates : "";
+            return {
+              warm: "Yes — we still have space" + when + where + ", and I'd be delighted to have you join us.",
+              professional: "Yes, we currently have availability" + when + where + ".",
+              short: "Yes, there's still space" + when + where + "."
+            };
+          }
+        },
+        {
+          id: "spots", label: "Spots left",
+          re: /\b(spots? left|how many (people|guests|spots)|group size|places left|still spots|spots? for us)/i,
+          answer: function (d) {
+            if (d.spots === null) return {
+              warm: "We keep the group small and personal, so everyone gets plenty of attention.",
+              professional: "We keep the group intentionally small.",
+              short: "We keep the group small."
+            };
+            if (d.spots === 0) return {
+              warm: "The group is now complete, which is why I'm offering the waitlist — cancellations do happen.",
+              professional: "The group is currently complete; the waitlist is the best next step.",
+              short: "The group is full for now — waitlist is your best bet."
+            };
+            return {
+              warm: "We keep the group small, and there " + (d.spots === 1 ? "is just 1 spot" : "are currently " + d.spots + " spots") + " left, so there's still room for you.",
+              professional: "The group is kept small; there " + (d.spots === 1 ? "is 1 spot" : "are " + d.spots + " spots") + " remaining.",
+              short: "Small group — " + spotsPhrase(d) + " right now."
+            };
+          }
+        },
+        {
+          id: "price", label: "Price",
+          /* "how much is the deposit" is a deposit question, not price */
+          re: /\b(price|cost|fee|discount|early bird)\b|how much(?![^.?!]*\bdeposit\b)/i,
+          answer: function (d) {
+            if (!d.price) return {
+              warm: "The price is [add your price] for the full retreat.",
+              professional: "The price is [add your price] for the full retreat.",
+              short: "Price: [add your price]."
+            };
+            return {
+              warm: "The price is " + d.price + " for the full retreat" + (d.dates ? " (" + d.dates + ")" : "") + ".",
+              professional: "The price is " + d.price + (d.dates ? " for " + d.dates : "") + ".",
+              short: "Price is " + d.price + "."
+            };
+          }
+        },
+        {
+          id: "beginner", label: "Beginner-friendly?",
+          re: /\b(beginner|never done|new to yoga|not (very )?flexible|flexibility|experience|level|advanced|first time)/i,
+          answer: function () {
+            return {
+              warm: "Beginners are very welcome — most of our guests are fairly new to yoga, and flexibility is absolutely not required. Every practice is offered with options, so you can move at your own pace and rest whenever you need.",
+              professional: "The retreat is suitable for beginners. All practices include modifications for different levels, and no prior experience or flexibility is required.",
+              short: "Beginners are very welcome — no flexibility needed. Every practice has gentler options."
+            };
+          }
+        },
+        {
+          id: "food", label: "Food & dietary needs",
+          re: /\b(vegan|vegetarian|gluten|dietary|allerg|food|meals?|eat|dairy)/i,
+          answer: function (d) {
+            var need = /vegan/i.test(d.inquiry) ? "vegan meals"
+              : /vegetarian/i.test(d.inquiry) ? "vegetarian meals"
+              : /gluten/i.test(d.inquiry) ? "gluten-free meals"
+              : "your dietary needs";
+            return {
+              warm: "And yes — " + need + " are no problem at all. Just let us know when you book and our kitchen will happily take care of you.",
+              professional: "We can cater for " + need + "; please mention it when booking so our kitchen can prepare.",
+              short: need.charAt(0).toUpperCase() + need.slice(1) + "? No problem — just tell us when you book."
+            };
+          }
+        },
+        {
+          id: "solo", label: "Coming solo / together",
+          re: /\b(solo|alone|on my own|by myself|sister|brother|friend|partner|husband|wife|bring|join with|come with|together)/i,
+          answer: function (d) {
+            var together = /\b(sister|brother|friend|partner|husband|wife|bring|join with|come with|together)\b/i.test(d.inquiry)
+              && !/\b(solo|alone|on my own|by myself)\b/i.test(d.inquiry);
+            if (together) return {
+              warm: "You're very welcome to come together — retreats are even sweeter shared. Just let me know and I'll reserve places for both of you.",
+              professional: "You are welcome to attend together; I can reserve places for both of you.",
+              short: "Coming together is lovely — I can reserve places for both of you."
+            };
+            return {
+              warm: "Many of our guests come on their own, so you'd be in good company — it's a warm, easy group to join, and friendships tend to form quickly over shared meals.",
+              professional: "Many guests attend on their own, and the group atmosphere is welcoming for solo travellers.",
+              short: "Lots of guests come solo — you'd be in good company."
+            };
+          }
+        },
+        {
+          id: "transfer", label: "Airport & getting there",
+          re: /\b(airport|transfer|shuttle|pick ?up|get there|getting there|transport|how do i get|travel to)/i,
+          answer: function (d) {
+            if (!d.transfer) return {
+              warm: "Getting here is easy — [add your airport transfer details, e.g. pickup price and travel time]. Just send us your flight details once you're booked.",
+              professional: "Airport transfer: [add pickup details and price]. Please share your flight details after booking.",
+              short: "Airport transfer: [add pickup details]."
+            };
+            return {
+              warm: "Getting here is easy: " + d.transfer + ". Just send us your flight details once you're booked and we'll be waiting for you.",
+              professional: "For the airport: " + d.transfer + ". Please share your flight details after booking so we can arrange your pickup.",
+              short: "Airport: " + d.transfer + "."
+            };
+          }
+        },
+        {
+          id: "room", label: "Rooms",
+          re: /\b(room|accommodation|shared|private|bathroom|sleep|stay|twin|double)/i,
+          answer: function () {
+            return {
+              warm: "For rooms, you can choose a shared room if you'd like to meet fellow guests, or a private room for more quiet — tell me your preference and I'll confirm what's available for your dates.",
+              professional: "Both shared and private rooms are available; please let me know your preference and I will confirm availability for your dates.",
+              short: "Shared and private rooms are both possible — which do you prefer?"
+            };
+          }
+        },
+        {
+          id: "deposit", label: "Deposit & payment",
+          re: /\b(deposit|pay|payment|reserve|secure|book|balance|installments?|bank transfer|card)/i,
+          answer: function (d) {
+            if (d.spots === 0) return {
+              warm: "No payment is needed for the waitlist — just reply and I'll keep your name at the top of the list.",
+              professional: "No payment is required to join the waitlist.",
+              short: "Waitlist is free — just reply to join it."
+            };
+            if (!d.deposit) return {
+              warm: "To reserve your spot, the deposit is [add deposit amount], with the balance due before the retreat begins. Reply here and I'll send you the booking details.",
+              professional: "To reserve, a deposit of [add deposit amount] is required, with the balance due before the retreat. I can send the booking details on request.",
+              short: "Deposit is [add deposit amount] to reserve — want the booking details?"
+            };
+            return {
+              warm: "To reserve your spot, the deposit is " + d.deposit + ", with the balance due before the retreat begins. Reply here and I'll send you the booking details straight away.",
+              professional: "To reserve your place, the deposit is " + d.deposit + ", with the balance due before the retreat begins. I will send the booking details once you confirm.",
+              short: "Deposit to reserve: " + d.deposit + ", balance due before the retreat."
+            };
+          }
+        },
+        {
+          id: "cancellation", label: "Cancellation policy",
+          re: /\b(cancel|refund|reschedule|postpone)/i,
+          answer: function (d) {
+            if (!d.cancellation) return {
+              warm: "Our cancellation policy: [add your cancellation policy].",
+              professional: "Cancellation policy: [add your cancellation policy].",
+              short: "Cancellation: [add your policy]."
+            };
+            return {
+              warm: "On cancellation: " + d.cancellation + " — so you can book with peace of mind.",
+              professional: "Our cancellation policy: " + d.cancellation + ".",
+              short: "Cancellation: " + d.cancellation + "."
+            };
+          }
+        },
+        {
+          id: "included", label: "What's included / schedule",
+          re: /\b(included|what'?s included|schedule|itinerary|daily|programme|program|activities|a typical day)/i,
+          answer: function (d) {
+            var where = d.location ? " or explore " + d.location.split(",")[0] : "";
+            return {
+              warm: "Each day includes morning and evening yoga, guided meditation, nourishing meals, and plenty of free time to rest" + where + " — a gentle rhythm, never rushed.",
+              professional: "The programme includes daily morning and evening yoga, guided meditation, all meals, and free time each afternoon.",
+              short: "Included: daily yoga (morning & evening), meditation, all meals, and free time."
+            };
+          }
+        },
+        {
+          id: "wifi", label: "Wi-Fi & work",
+          re: /\b(wi-?fi|internet|work|laptop|emails?|online)/i,
+          answer: function () {
+            return {
+              warm: "Wi-Fi is available in the common areas if you need to check in with work, though most guests find they enjoy switching off more than expected.",
+              professional: "Wi-Fi is available in the common areas for guests who need to stay reachable.",
+              short: "Wi-Fi is available in the common areas."
+            };
+          }
+        },
+        {
+          id: "style", label: "Yoga style",
+          re: /\b(style of yoga|type of yoga|hatha|vinyasa|yin|ashtanga|meditation|breathwork)/i,
+          answer: function () {
+            return {
+              warm: "Our practice is gentle and accessible — a mix of Hatha and Yin with guided meditation, suitable for all levels.",
+              professional: "The practice combines Hatha and Yin yoga with guided meditation, and is suitable for all levels.",
+              short: "Gentle Hatha and Yin, plus guided meditation — all levels."
+            };
+          }
+        }
+      ];
+
+      function detectTopics(inquiry) {
+        return TOPICS.filter(function (t) { return t.re.test(inquiry); });
+      }
+
+      /* ---------- message builders ---------- */
+      function buildReply(d, variant) {
+        var name = guestName(d.inquiry);
+        var topics = detectTopics(d.inquiry);
+        var lines = [];
+
+        var greeting = d.tone === "professional"
+          ? "Hello" + (name ? " " + name : "") + ","
+          : "Hi" + (name ? " " + name : " there") + ",";
+        lines.push(greeting, "");
+
+        var where = d.location ? " in " + d.location : "";
+        var openings = {
+          warm: [
+            "Thank you so much for reaching out — I'd love to welcome you to " + d.retreat + where + ".",
+            "Thanks for your message, and for thinking of " + d.retreat + where + " — happy to help with your questions.",
+            "Lovely to hear from you! " + d.retreat + where + " sounds like it could be just what you're looking for."
+          ],
+          professional: [
+            "Thank you for your inquiry about " + d.retreat + (d.dates ? " (" + d.dates + ")" : "") + ".",
+            "Thank you for contacting us about " + d.retreat + where + ". Please find the details below.",
+            "Thank you for your interest in " + d.retreat + (d.dates ? ", " + d.dates : "") + "."
+          ],
+          short: [
+            "Thanks for your message about " + d.retreat + ".",
+            "Thanks for getting in touch — quick answers below.",
+            "Great to hear from you. Here are the details:"
+          ]
+        };
+        lines.push(pick(openings[d.tone], variant));
+
+        if (topics.length) {
+          topics.forEach(function (t) {
+            lines.push("", t.answer(d)[d.tone]);
+          });
+        } else {
+          /* No specific questions spotted: cover the essentials. */
+          var essentials = [];
+          if (d.dates) essentials.push("dates: " + d.dates);
+          if (d.location) essentials.push("location: " + d.location);
+          if (d.price) essentials.push("price: " + d.price);
+          if (d.spots !== null && d.spots > 0) essentials.push(spotsPhrase(d));
+          if (d.spots === 0) essentials.push("currently fully booked — waitlist open");
+          lines.push("", d.tone === "short"
+            ? "Quick details — " + essentials.join(", ") + "."
+            : "A few details to start: " + essentials.join("; ") + ".");
+          lines.push("", d.tone === "warm"
+            ? "Is there anything in particular you'd like to know — the daily rhythm, the food, getting here? I'm happy to help."
+            : "Please let me know if you would like more detail on the programme, rooms, or travel.");
+        }
+
+        var closings = {
+          warm: d.spots === 0 ? [
+            "Just reply to this message and I'll add you to the waitlist — and if a spot opens, you'll be the first to know.",
+            "Reply here to join the waitlist, and I'll write to you the moment anything changes."
+          ] : [
+            "If you'd like, I can hold a spot for 48 hours while you check flights — no pressure at all. Just reply to this message and I'll take care of the rest.",
+            "Shall I hold a spot for you for 48 hours while you decide? No pressure either way — just reply here.",
+            "Whenever you're ready, just reply here and I'll get everything arranged. And if more questions come up, ask away."
+          ],
+          professional: d.spots === 0 ? [
+            "Please reply to this message to join the waitlist, and I will contact you if a place becomes available."
+          ] : [
+            "To reserve your place, please reply to this message and I will send the booking details. I am also happy to hold a place for 48 hours on request.",
+            "Please let me know if you would like me to hold a place for 48 hours while you arrange travel."
+          ],
+          short: d.spots === 0 ? [
+            "Reply here to join the waitlist."
+          ] : [
+            "Want me to hold a spot for 48 hours while you decide? Just reply here.",
+            "Reply here to book, or ask me anything else."
+          ]
+        };
+        lines.push("", pick(closings[d.tone], variant));
+
+        var signoffs = { warm: "Warmly,", professional: "Kind regards,", short: "—" };
+        lines.push("", signoffs[d.tone]);
+        if (d.host) lines.push(d.tone === "short" ? d.host : d.host + "\n" + d.retreat);
+        else lines.push(d.retreat);
+
+        return lines.join("\n");
+      }
+
+      function buildFollowUp(d, variant) {
+        var name = guestName(d.inquiry);
+        var greeting = d.tone === "professional"
+          ? "Hello" + (name ? " " + name : "") + ","
+          : "Hi" + (name ? " " + name : " there") + ",";
+        var recapBits = [];
+        if (d.dates) recapBits.push(d.dates);
+        if (d.location) recapBits.push(d.location);
+        if (d.price) recapBits.push(d.price);
+        var recap = recapBits.length ? " (" + recapBits.join(" · ") + ")" : "";
+
+        var bodies;
+        if (d.spots === 0) {
+          bodies = {
+            warm: [
+              "Just a gentle note that you're on my mind for " + d.retreat + recap + ". It's still fully booked, but you're welcome on the waitlist — places do open up, and I'd love to have you if one does.",
+              "Checking in with a small update: " + d.retreat + recap + " is still full, but the waitlist is open and cancellations happen. Shall I add your name?"
+            ],
+            professional: [
+              "I wanted to follow up on " + d.retreat + recap + ". The retreat remains fully booked, but I can add you to the waitlist and contact you first if a place opens.",
+              "A brief update on " + d.retreat + recap + ": still fully booked, with a waitlist available. Please let me know if you would like to join it."
+            ],
+            short: [
+              "Quick update: " + d.retreat + recap + " is still full — want a waitlist spot?",
+              "Still fully booked, but the waitlist is open. Shall I add you?"
+            ]
+          };
+        } else {
+          var spotsNote = d.spots === null ? "" :
+            d.spots === 1 ? " There's just 1 spot left, so I wanted you to hear it from me first." :
+            " There are currently " + d.spots + " spots left.";
+          bodies = {
+            warm: [
+              "Just floating this back to the top of your inbox — I'd still love to welcome you to " + d.retreat + recap + "." + spotsNote + " Would it help if I held a spot for 48 hours while you check flights? No pressure at all either way.",
+              "I was thinking of you and wanted to check in: any questions about " + d.retreat + recap + " that I can help with — travel, rooms, the daily rhythm?" + spotsNote + " Happy to help you decide, whatever you choose.",
+              "A gentle nudge from " + (d.location ? d.location.split(",")[0] : "us") + ": " + d.retreat + recap + " is filling up." + spotsNote + " If your heart says yes, reply here and I'll reserve your place."
+            ],
+            professional: [
+              "I wanted to follow up on your inquiry about " + d.retreat + recap + "." + spotsNote + " I would be happy to hold a place for 48 hours while you arrange travel, or answer any remaining questions.",
+              "Following up on " + d.retreat + recap + " — please let me know if you would like the booking details, or if any questions remain." + spotsNote
+            ],
+            short: [
+              "Just checking in on " + d.retreat + recap + "." + spotsNote + " Want me to hold a spot for 48 hours?",
+              "Still thinking about " + d.retreat + "? Happy to answer questions — just reply here."
+            ]
+          };
+        }
+
+        var signoffs = { warm: "Warmly,", professional: "Kind regards,", short: "—" };
+        var lines = [greeting, "", pick(bodies[d.tone], variant), "", signoffs[d.tone]];
+        if (d.host) lines.push(d.tone === "short" ? d.host : d.host + "\n" + d.retreat);
+        else lines.push(d.retreat);
+        return lines.join("\n");
+      }
+
+      /* ---------- UI wiring ---------- */
+      var variant = 0;
+      var generated = false;
+
+      function autoSize(el) {
+        el.style.height = "auto";
+        el.style.height = Math.min(el.scrollHeight + 2, 640) + "px";
+      }
+
+      function updateMeta(textareaId, countId, bracketsId) {
+        var text = $(textareaId).value;
+        var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        $(countId).textContent = words + (words === 1 ? " word" : " words");
+        var brackets = (text.match(/\[[^\]]+\]/g) || []).length;
+        $(bracketsId).textContent = brackets
+          ? brackets + (brackets === 1 ? " bracket" : " brackets") + " to fill in"
+          : "";
+        autoSize($(textareaId));
+      }
+
+      function refreshMeta() {
+        updateMeta("reply-text", "reply-count", "reply-brackets");
+        updateMeta("followup-text", "followup-count", "followup-brackets");
+      }
+
+      function updateDetected() {
+        var topics = detectTopics($("inquiry").value);
+        var chips = $("detected-chips");
+        chips.innerHTML = "";
+        if (!topics.length) {
+          $("detected-label").textContent =
+            "No specific questions spotted — the reply will cover dates, price and next steps.";
+          return;
+        }
+        $("detected-label").textContent = "Spotted in this inquiry:";
+        topics.forEach(function (t) {
+          var s = document.createElement("span");
+          s.className = "chip";
+          s.textContent = t.label;
+          chips.appendChild(s);
+        });
+      }
+
+      function generate() {
+        var d = readData();
+        if (!d.inquiry) {
+          $("inquiry").focus();
+          $("detected-label").textContent = "Paste the guest's message first — or tap an example above.";
+          $("detected-chips").innerHTML = "";
+          return;
+        }
+        $("reply-text").value = buildReply(d, variant);
+        $("followup-text").value = buildFollowUp(d, variant);
+        variant += 1;
+        generated = true;
+        $("stale").classList.remove("show");
+        refreshMeta();
+      }
+
+      $("generate").addEventListener("click", generate);
+
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          $("inquiry").value = PRESETS[Number(btn.dataset.preset)];
+          updateDetected();
+          generate();
+        });
+      });
+
+      /* Mark outputs stale when inputs change after generating. */
+      ["inquiry", "retreat", "host", "location", "dates", "price", "spots",
+       "deposit", "transfer", "cancellation"].forEach(function (id) {
+        $(id).addEventListener("input", function () {
+          if (id === "inquiry") updateDetected();
+          if (generated) $("stale").classList.add("show");
+        });
+      });
+      document.querySelectorAll('input[name="tone"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          if (generated) $("stale").classList.add("show");
+        });
+      });
+
+      ["reply-text", "followup-text"].forEach(function (id) {
+        $(id).addEventListener("input", refreshMeta);
+      });
+
+      /* Copy buttons, with a fallback for older browsers. */
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var el = $(btn.dataset.copy);
+          var original = btn.textContent;
+          function done() {
+            btn.textContent = "Copied ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = original;
+              btn.classList.remove("copied");
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(el.value).then(done, function () {
+              el.select();
+              document.execCommand("copy");
+              done();
+            });
+          } else {
+            el.select();
+            document.execCommand("copy");
+            done();
+          }
+        });
+      });
+
+      /* Prefilled example: show a finished reply immediately. */
+      updateDetected();
+      generate();
+    </script>
+  </body>
+</html>
